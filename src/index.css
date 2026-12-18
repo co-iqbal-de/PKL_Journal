@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --color-canvas: #1a1a1c;
+  --color-panel: #222225;
+  --color-raised: #2b2b2f;
+  --color-line: #38383e;
+  --color-ink: #ececee;
+  --color-mute: #9d9da6;
+  --color-wine: #7d2438;
+  --color-wine-hi: #963049;
+  --color-wine-text: #e0909f;
+  --color-ok: #8fb59a;
+  --color-warn: #d2ab62;
+  --color-sick: #d5917a;
+}
+
+html { color-scheme: dark; background: var(--color-canvas); }
+body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-wine-text); outline-offset: 2px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Kertas laporan A4 (pratinjau dan cetak) ---------- */
+.paper-scroll { overflow-x: auto; }
+.report-paper {
+  box-sizing: border-box; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 16mm 18mm;
+  background: #fff; color: #19191c; font: 11px/1.5 Arial, Helvetica, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.report-paper .rp-school { margin: 0; text-align: center; font-size: 11px; }
+.report-paper h1 { margin: 2px 0 0; padding-bottom: 6px; text-align: center; font-size: 17px; border-bottom: 2.5px solid #7d2438; }
+.report-paper h2 { margin: 18px 0 6px; font-size: 13px; }
+.report-paper .rp-id { margin-top: 14px; border-collapse: collapse; }
+.report-paper .rp-id th { width: 140px; padding: 2px 0; text-align: left; vertical-align: top; }
+.report-paper .rp-id td { padding: 2px 0; vertical-align: top; }
+.report-paper .rp-id td:first-of-type { width: 14px; }
+.report-paper .rp-sum { margin: 0 0 6px; }
+.report-paper table.rp-t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.report-paper .rp-t th { background: #3a3a3e; color: #fff; text-align: left; font-weight: 700; }
+.report-paper .rp-t th, .report-paper .rp-t td { padding: 4px 5px; border: 1px solid #b9b9b9; vertical-align: top; overflow-wrap: anywhere; white-space: pre-line; font-size: 10px; }
+.report-paper .rp-t thead { display: table-header-group; }
+.report-paper .rp-t tr { break-inside: avoid; }
+.report-paper .rp-empty { text-align: center; color: #6e6e6e; }
+.report-paper .rp-sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; text-align: center; break-inside: avoid; }
+.report-paper .rp-sign p { margin: 0; }
+.report-paper .rp-sign .rp-gap { height: 70px; }
+.report-paper .rp-sign .rp-name { display: inline-block; min-width: 60%; border-bottom: 1px solid #19191c; font-weight: 700; }
+.report-paper .rp-date { margin: 22px 0 6px; text-align: right; break-after: avoid; }
+.report-paper .rp-note { margin-top: 20px; color: #777; font-size: 9px; font-style: italic; }
+
+@media (max-width: 640px) { .paper-scale { zoom: 0.44; } }
+
+@media print {
+  @page { size: A4; margin: 16mm 18mm; }
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .app-main { padding: 0 !important; margin: 0 !important; }
+  .app-main > div { max-width: none !important; padding: 0 !important; }
+  .paper-scroll { overflow: visible !important; }
+  .paper-scale { zoom: 1 !important; }
+  .report-paper { width: auto; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
+}
